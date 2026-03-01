@@ -1,12 +1,28 @@
-package com.challenge.api;
+package com.challenge.api; // Ensure this matches your folder path
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import com.challenge.api.model.Employee;
+import org.springframework.stereotype.Service;
+import java.util.*;
 
-@SpringBootApplication
-public class EntryLevelJavaChallengeApplication {
+@Service
+public class EmployeeService {
 
-    public static void main(String[] args) {
-        SpringApplication.run(EntryLevelJavaChallengeApplication.class, args);
+    // Using a Map for practical mock storage
+    private final Map<UUID, Employee> mockRepository = new HashMap<>();
+
+    public List<Employee> getAllEmployees() {
+        return new ArrayList<>(mockRepository.values());
+    }
+
+    public Optional<Employee> getEmployeeByUuid(UUID uuid) {
+        return Optional.ofNullable(mockRepository.get(uuid));
+    }
+
+    public Employee createEmployee(Employee employee) {
+        if (employee.getUuid() == null) {
+            employee.setUuid(UUID.randomUUID());
+        }
+        mockRepository.put(employee.getUuid(), employee);
+        return employee;
     }
 }
